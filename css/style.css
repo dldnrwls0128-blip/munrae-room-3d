@@ -1,0 +1,39 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#1b1a18;color:#f1ece4;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;overflow:hidden;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#loading{position:fixed;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:#1b1a18;z-index:20;transition:opacity .4s}
+#loading.off{opacity:0;pointer-events:none}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid #4a443c;border-top-color:#d9b98a;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+#top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 10px 6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;background:linear-gradient(#1b1a18cc,#1b1a1800);pointer-events:none;z-index:5}
+#top>*{pointer-events:auto}
+.ttl{display:flex;flex-direction:column;line-height:1.15}
+.ttl b{font-size:14px;letter-spacing:-.2px}.ttl span{font-size:11px;color:#c9bca8}
+.types{display:flex;gap:5px}
+.types button{min-width:44px;height:34px;border-radius:17px;border:1px solid #6b6254;background:#2a2723d9;color:#f1ece4;font-size:14px;font-weight:600;padding:0 12px;backdrop-filter:blur(6px)}
+.types button.on{background:#d9b98a;color:#241f18;border-color:#d9b98a}
+.chips{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 56px);display:flex;gap:6px;padding:0 10px;overflow-x:auto;z-index:5;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:30px;border-radius:15px;border:1px solid #6b625499;background:#2a2723b8;color:#f1ece4;font-size:13px;padding:0 12px;backdrop-filter:blur(6px)}
+.chips button.on{background:#f1ece4;color:#241f18}
+#toggle{position:fixed;right:10px;bottom:calc(var(--ph,260px) + 6px);z-index:6;height:30px;border-radius:15px;border:1px solid #6b6254;background:#2a2723e6;color:#f1ece4;font-size:13px;padding:0 12px;transition:bottom .25s}
+#panel{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#23201cf0;border-top:1px solid #4a443c;border-radius:16px 16px 0 0;padding:7px 12px calc(env(safe-area-inset-bottom) + 6px);backdrop-filter:blur(10px);transition:transform .25s;max-width:760px;margin:0 auto}
+#panel.closed{transform:translateY(calc(100% - 0px))}
+.tabs{display:flex;gap:4px;margin-bottom:6px}
+.tabs button{flex:1;height:30px;border:0;border-radius:8px;background:#35312b;color:#cfc4b2;font-size:13px}
+.tabs button.on{background:#d9b98a;color:#241f18;font-weight:700}
+.pane{display:none}.pane.on{display:block}
+.sw{display:flex;gap:8px;overflow-x:auto;padding:2px 0 3px;scrollbar-width:none}
+.sw::-webkit-scrollbar{display:none}
+.sw button{flex:none;width:66px;border:0;background:none;color:#e5dccd;font-size:11px;text-align:center;padding:0}
+.sw button i{display:block;width:60px;height:36px;border-radius:10px;border:2px solid #4a443c;margin:0 auto 4px;background-size:cover;background-position:center}
+.sw button.on i{border-color:#d9b98a;box-shadow:0 0 0 2px #d9b98a55}
+.sw button span{display:block;line-height:1.15;word-break:keep-all}
+.pick{flex:none;width:66px;display:flex;flex-direction:column;align-items:center;font-size:11px;color:#e5dccd}
+.pick input{width:60px;height:36px;padding:0;border:2px solid #4a443c;border-radius:10px;background:none;margin-bottom:4px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:3px 0}
+.chk input{width:18px;height:18px}
+.btn{margin-top:6px;height:34px;border-radius:17px;border:1px solid #6b6254;background:#35312b;color:#f1ece4;padding:0 14px;font-size:13px}
+.note{margin:2px 0 0;font-size:11px;color:#a89c89;text-align:center;line-height:1.35}
+.note small{font-size:10px;color:#857b6b}
+@media (min-width:900px){#panel{left:12px;right:auto;bottom:12px;width:520px;border-radius:16px;border:1px solid #4a443c}#toggle{right:auto;left:536px;bottom:12px}#panel.closed{transform:translateY(calc(100% + 24px))}}

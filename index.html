@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1a18">
+<link rel="icon" href="data:,">
+<title>호텔 디 아르떼 문래 · 객실 색상 3D</title>
+<link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="loading"><div class="spin"></div><div id="loadtxt">객실 모델 불러오는 중…</div></div>
+<header id="top">
+  <div class="ttl"><b>호텔 디 아르떼 문래</b><span>객실 색상 3D</span></div>
+  <div class="types" id="types"></div>
+</header>
+<div id="views" class="chips"></div>
+<button id="toggle" aria-label="색상 패널 열기/닫기">색상 ▾</button>
+<section id="panel">
+  <div class="tabs" id="tabs">
+    <button data-t="wood" class="on">가구 색</button>
+    <button data-t="floor">바닥</button>
+    <button data-t="wall">벽</button>
+    <button data-t="opt">옵션</button>
+  </div>
+  <div class="pane on" id="p-wood"><div class="sw" id="sw-wood"></div>
+    <label class="pick"><input type="color" id="woodpick" value="#5a4636"><span>직접 고르기</span></label></div>
+  <div class="pane" id="p-floor"><div class="sw" id="sw-floor"></div></div>
+  <div class="pane" id="p-wall"><div class="sw" id="sw-wall"></div>
+    <label class="pick"><input type="color" id="wallpick" value="#e8e2d6"><span>직접 고르기</span></label></div>
+  <div class="pane" id="p-opt">
+    <label class="chk"><input type="checkbox" id="o-upper" checked> 주방 상부장도 가구 색으로</label>
+    <label class="chk"><input type="checkbox" id="o-ceil"> 천장 숨기기 (위에서 볼 때)</label>
+    <label class="chk"><input type="checkbox" id="o-night"> 야간 조명</label>
+    <button id="reset" class="btn">처음 색으로 되돌리기</button>
+  </div>
+  <p class="note">색상 비교용 실시간 3D이며 실제 마감·조명과 다를 수 있음<br><small>바닥 질감 출처: ambientCG (CC0)</small></p>
+</section>
+<script type="importmap">
+{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}
+</script>
+<script type="module" src="js/app.js?v=4"></script>
+</body>
+</html>
